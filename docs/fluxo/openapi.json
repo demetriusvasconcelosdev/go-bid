@@ -1,0 +1,220 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Leilão e histórico de lances",
+    "description": "Abra o leilão com mínimo de 5.000 centavos. Use o caminho recebido em `Location` para ofertar 5.200 e confira o histórico."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/auctions": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Abrir leilão",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "seller": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "minimum_cents": {
+                      "type": "integer"
+                    },
+                    "deadline": {
+                      "type": "string"
+                    },
+                    "bids": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  }
+                },
+                "example": {
+                  "id": "YQ7MEVEAVRR5MC2PWQBR6RQLF7",
+                  "seller": "Ana",
+                  "title": "Mesa",
+                  "minimum_cents": 5000,
+                  "deadline": "2099-01-01T12:00:00Z",
+                  "bids": []
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "seller": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "minimum_cents": {
+                    "type": "integer"
+                  },
+                  "deadline": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "seller": "Ana",
+                "title": "Mesa",
+                "minimum_cents": 5000,
+                "deadline": "2099-01-01T12:00:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auctions/{id}/bids": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Registrar lance",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bidder": {
+                    "type": "string"
+                  },
+                  "cents": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "bidder": "Bruno",
+                "cents": 5200
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auctions/{id}": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar histórico",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "seller": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "minimum_cents": {
+                      "type": "integer"
+                    },
+                    "deadline": {
+                      "type": "string"
+                    },
+                    "bids": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "bidder": {
+                            "type": "string"
+                          },
+                          "cents": {
+                            "type": "integer"
+                          },
+                          "at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": "YQ7MEVEAVRR5MC2PWQBR6RQLF7",
+                  "seller": "Ana",
+                  "title": "Mesa",
+                  "minimum_cents": 5000,
+                  "deadline": "2099-01-01T12:00:00Z",
+                  "bids": [
+                    {
+                      "bidder": "Bruno",
+                      "cents": 5200,
+                      "at": "2026-12-22T17:01:00.910772034-03:00"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
